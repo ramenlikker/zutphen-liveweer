@@ -1,1 +1,79 @@
-<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Weer Zutphen – IZUTPH96</title><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px;font-family:Arial,sans-serif;color:white;background:linear-gradient(145deg,#061a33,#125184 60%,#071b32)}main{max-width:760px;margin:auto}.tag{color:#b9d9f3;letter-spacing:2px;font-size:13px;font-weight:bold}h1{font-size:clamp(42px,10vw,70px);margin:10px 0 0}.sub{color:#c9e2f5;font-size:18px}.panel{margin-top:25px;padding:24px;border-radius:22px;background:#ffffff16;border:1px solid #ffffff35}.station{font-size:24px;font-weight:bold;margin:8px 0}.note{line-height:1.55;color:#d7e8f7}a.button{display:inline-block;margin-top:18px;padding:15px 20px;border-radius:30px;background:#ffd34f;color:#10243a;text-decoration:none;font-weight:bold}.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}.tile{padding:18px;border-radius:16px;background:#ffffff12;border:1px solid #ffffff20}.tile b{display:block;font-size:18px;margin-top:7px}footer{color:#b9d9f3;font-size:13px;margin-top:25px;line-height:1.5}</style></head><body><main><div class="tag">PERSOONLIJK WEERSTATION</div><h1>Zutphen</h1><div class="sub">Gelderland · Nederland</div><section class="panel"><div class="tag">WEATHER UNDERGROUND</div><div class="station">Station IZUTPH96</div><p class="note">Bekijk de actuele metingen van jouw eigen weerstation rechtstreeks bij Weather Underground. Deze pagina verzint geen temperaturen of weerswaarden.</p><a class="button" href="https://www.wunderground.com/dashboard/pws/IZUTPH96" target="_blank" rel="noopener">Bekijk live metingen ↗</a></section><div class="tiles"><div class="tile">🌡️ Temperatuur<b>Live op Weather Underground</b></div><div class="tile">💨 Wind<b>Live op Weather Underground</b></div><div class="tile">🌧️ Neerslag<b>Live op Weather Underground</b></div><div class="tile">💧 Luchtvochtigheid<b>Live op Weather Underground</b></div></div><footer>Dit is een eenvoudige startpagina. Voor live waarden ín dit dashboard is een beveiligde online gegevenskoppeling nodig. Plaats nooit je API-sleutel in een openbaar GitHub-bestand.</footer></main></body></html>
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Weer Zutphen</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071426;color:white;font-family:Arial,sans-serif;padding:20px}
+header{text-align:center;padding:20px}
+h1{font-size:clamp(28px,6vw,48px);margin:5px}
+.sub{color:#9fc4e8}
+main{max-width:850px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:#122b46;border:1px solid #244867;border-radius:16px;padding:20px}
+.label{color:#a9c8e5;font-size:14px}
+.value{font-size:clamp(25px,6vw,38px);font-weight:bold;margin-top:12px}
+.unit{font-size:15px;color:#b5cbe0}
+.wide{grid-column:1/-1}
+button{background:#38a9e8;color:#061629;border:0;border-radius:10px;padding:13px 20px;font-weight:bold;font-size:16px}
+footer{text-align:center;color:#91aac3;padding:25px;font-size:13px}
+@media(max-width:420px){body{padding:10px}.card{padding:14px}}
+</style>
+</head>
+<body>
+<header>
+<div class="sub">WEERSTATION • GELDERLAND</div>
+<h1>📡 Zutphen Live Weer</h1>
+<div class="sub">Station IZUTPH96</div>
+</header>
+<main>
+<div class="grid">
+<div class="card"><div class="label">🌡️ Temperatuur</div><div class="value" id="temp">--</div></div>
+<div class="card"><div class="label">💧 Luchtvochtigheid</div><div class="value" id="humidity">--</div></div>
+<div class="card"><div class="label">🌬️ Windsnelheid</div><div class="value" id="wind">--</div></div>
+<div class="card"><div class="label">🧭 Windrichting</div><div class="value" id="direction">--</div></div>
+<div class="card"><div class="label">🌧️ Regen per uur</div><div class="value" id="rain">--</div></div>
+<div class="card"><div class="label">🌡️ Gevoelstemperatuur</div><div class="value" id="feels">--</div></div>
+<div class="card wide"><div class="label">📊 Luchtdruk</div><div class="value" id="pressure">--</div></div>
+<div class="card wide">
+<div class="label">Laatste meting</div>
+<p id="updated">Gegevens worden opgehaald...</p>
+<button onclick="loadWeather()">Ververs metingen</button>
+<p id="status" class="sub">Verbinden met weerstation...</p>
+</div>
+</div>
+</main>
+<footer>Live gegevens van je persoonlijke weerstation</footer>
+<script>
+async function loadWeather(){
+ const status=document.getElementById("status");
+ status.textContent="Gegevens ophalen...";
+ try{
+  const r=await fetch("/.netlify/functions/weather");
+  const d=await r.json();
+  if(!r.ok) throw new Error(d.error||"Geen verbinding");
+  const show=(id,v,unit="")=>{
+   document.getElementById(id).textContent=
+    v===null||v===undefined?"--":v+unit;
+  };
+  show("temp",d.temperatuur," °C");
+  show("humidity",d.luchtvochtigheid,"%");
+  show("wind",d.wind," km/u");
+  show("direction",d.windrichting,"°");
+  show("rain",d.regen," mm/u");
+  show("feels",d.gevoelstemperatuur," °C");
+  show("pressure",d.luchtdruk," hPa");
+  document.getElementById("updated").textContent=d.bijgewerkt||"Onbekend";
+  status.textContent="Verbonden met station "+d.station;
+ }catch(e){
+  status.textContent="Nog geen gegevens: "+e.message;
+ }
+}
+loadWeather();
+setInterval(loadWeather,60000);
+</script>
+</body>
+</html>
