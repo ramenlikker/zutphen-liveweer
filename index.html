@@ -4,73 +4,96 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Live Weer Zutphen</title>
+<title>Zutphen Live Weer</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#071426;color:white;font-family:Arial,sans-serif;padding:20px}
-header{text-align:center;padding:20px}
-h1{font-size:clamp(28px,6vw,48px);margin:5px}
-.sub{color:#9fc4e8}
-main{max-width:850px;margin:auto}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.card{background:#122b46;border:1px solid #244867;border-radius:16px;padding:20px}
-.label{color:#a9c8e5;font-size:14px}
-.value{font-size:clamp(25px,6vw,38px);font-weight:bold;margin-top:12px}
-.unit{font-size:15px;color:#b5cbe0}
-.wide{grid-column:1/-1}
-button{background:#38a9e8;color:#061629;border:0;border-radius:10px;padding:13px 20px;font-weight:bold;font-size:16px}
-footer{text-align:center;color:#91aac3;padding:25px;font-size:13px}
-@media(max-width:420px){body{padding:10px}.card{padding:14px}}
+body{margin:0;background:#061426;color:white;font-family:Arial,sans-serif}
+header{padding:22px 4%;display:flex;justify-content:space-between;align-items:center;background:#0b2542;border-bottom:2px solid #2699df}
+h1{font-size:clamp(24px,3vw,42px);margin:0}
+.sub{color:#8fc9f1;letter-spacing:2px;font-size:13px}
+main{padding:25px 4%;max-width:1600px;margin:auto}
+.top{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
+.panel{background:linear-gradient(145deg,#12385d,#0b2039);border:1px solid #28547b;border-radius:16px;padding:24px}
+.temp{font-size:clamp(75px,12vw,150px);font-weight:bold;line-height:1}
+.city{font-size:25px;color:#b8dafa;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.stat{background:#102d4b;border-radius:13px;padding:20px}
+.label{color:#a7c8e5;font-size:15px}
+.value{font-size:clamp(24px,4vw,43px);font-weight:bold;margin-top:12px}
+.bottom{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:20px}
+.wide{margin-top:20px}
+footer{padding:20px;text-align:center;color:#8eb4d5}
+#status{color:#7ed4ff}
+@media(max-width:650px){
+.top{grid-template-columns:1fr}
+.bottom{grid-template-columns:1fr 1fr}
+header{align-items:flex-start;gap:10px;flex-direction:column}
+}
 </style>
 </head>
 <body>
 <header>
-<div class="sub">WEERSTATION • GELDERLAND</div>
-<h1>📡 Zutphen Live Weer</h1>
-<div class="sub">Station IZUTPH96</div>
+<div>
+<div class="sub">WEERSTATION GELDERLAND</div>
+<h1>📡 ZUTPHEN LIVE WEER</h1>
+</div>
+<div class="sub">STATION IZUTPH96</div>
 </header>
+
 <main>
-<div class="grid">
-<div class="card"><div class="label">🌡️ Temperatuur</div><div class="value" id="temp">--</div></div>
-<div class="card"><div class="label">💧 Luchtvochtigheid</div><div class="value" id="humidity">--</div></div>
-<div class="card"><div class="label">🌬️ Windsnelheid</div><div class="value" id="wind">--</div></div>
-<div class="card"><div class="label">🧭 Windrichting</div><div class="value" id="direction">--</div></div>
-<div class="card"><div class="label">🌧️ Regen per uur</div><div class="value" id="rain">--</div></div>
-<div class="card"><div class="label">🌡️ Gevoelstemperatuur</div><div class="value" id="feels">--</div></div>
-<div class="card wide"><div class="label">📊 Luchtdruk</div><div class="value" id="pressure">--</div></div>
-<div class="card wide">
-<div class="label">Laatste meting</div>
-<p id="updated">Gegevens worden opgehaald...</p>
-<button onclick="loadWeather()">Ververs metingen</button>
-<p id="status" class="sub">Verbinden met weerstation...</p>
+<div class="top">
+<section class="panel">
+<div class="label">ACTUELE TEMPERATUUR</div>
+<div class="temp" id="temp">--°</div>
+<div class="city">Zutphen · Gelderland</div>
+<p id="updated">Gegevens ophalen...</p>
+</section>
+
+<section class="stats">
+<div class="stat"><div class="label">💧 Luchtvochtigheid</div><div class="value" id="humidity">--%</div></div>
+<div class="stat"><div class="label">🌬️ Wind</div><div class="value" id="wind">-- km/u</div></div>
+<div class="stat"><div class="label">🧭 Windrichting</div><div class="value" id="direction">--°</div></div>
+<div class="stat"><div class="label">🌡️ Gevoelstemperatuur</div><div class="value" id="feels">--°</div></div>
+</section>
 </div>
+
+<div class="bottom">
+<div class="stat"><div class="label">🌧️ Regen per uur</div><div class="value" id="rain">-- mm</div></div>
+<div class="stat"><div class="label">📊 Luchtdruk</div><div class="value" id="pressure">-- hPa</div></div>
+<div class="stat"><div class="label">📡 Weerstation</div><div class="value">IZUTPH96</div></div>
 </div>
+
+<section class="panel wide">
+<div class="label">LIVE WEERSTATUS</div>
+<div class="value" id="status">Verbinden met weerstation...</div>
+</section>
 </main>
-<footer>Live gegevens van je persoonlijke weerstation</footer>
+
+<footer>LIVE WEER ZUTPHEN · PERSOONLIJK WEERSTATION</footer>
+
 <script>
 async function loadWeather(){
- const status=document.getElementById("status");
- status.textContent="Gegevens ophalen...";
- try{
-  const r=await fetch("/.netlify/functions/weather");
-  const d=await r.json();
-  if(!r.ok) throw new Error(d.error||"Geen verbinding");
-  const show=(id,v,unit="")=>{
-   document.getElementById(id).textContent=
-    v===null||v===undefined?"--":v+unit;
-  };
-  show("temp",d.temperatuur," °C");
-  show("humidity",d.luchtvochtigheid,"%");
-  show("wind",d.wind," km/u");
-  show("direction",d.windrichting,"°");
-  show("rain",d.regen," mm/u");
-  show("feels",d.gevoelstemperatuur," °C");
-  show("pressure",d.luchtdruk," hPa");
-  document.getElementById("updated").textContent=d.bijgewerkt||"Onbekend";
-  status.textContent="Verbonden met station "+d.station;
- }catch(e){
-  status.textContent="Nog geen gegevens: "+e.message;
- }
+const status=document.getElementById("status");
+try{
+const r=await fetch("/.netlify/functions/weather");
+const d=await r.json();
+if(!r.ok)throw new Error(d.error||"Geen verbinding");
+const show=(id,v,unit="")=>{
+document.getElementById(id).textContent=
+v===null||v===undefined?"--":v+unit;
+};
+show("temp",d.temperatuur,"°");
+show("humidity",d.luchtvochtigheid,"%");
+show("wind",d.wind," km/u");
+show("direction",d.windrichting,"°");
+show("feels",d.gevoelstemperatuur,"°");
+show("rain",d.regen," mm/u");
+show("pressure",d.luchtdruk," hPa");
+document.getElementById("updated").textContent="Laatste meting: "+(d.bijgewerkt||"onbekend");
+status.textContent="LIVE VERBONDEN · "+d.station;
+}catch(e){
+status.textContent="Geen verbinding: "+e.message;
+}
 }
 loadWeather();
 setInterval(loadWeather,60000);
